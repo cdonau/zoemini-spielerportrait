@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3d91">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Spielerkarte">
+  <title>Spielerkarte</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header><h1>Spielerkarte</h1></header>
+
+  <main>
+    <section class="preview">
+      <canvas id="card" width="1200" height="1800" aria-label="Vorschau der Spielerkarte"></canvas>
+      <p class="hint">Foto mit einem Finger verschieben, mit zwei Fingern zoomen</p>
+    </section>
+
+    <section class="controls">
+      <label class="btn primary file">
+        📷 Foto aufnehmen / auswählen
+        <input type="file" id="photo" accept="image/*" hidden>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="removeBg">
+        <span>Hintergrund ersetzen</span>
+        <span id="bgStatus" class="status" aria-live="polite"></span>
+      </label>
+
+      <label class="field">Vorname
+        <input id="name" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="z. B. Mia">
+      </label>
+
+      <label class="field">Zoom
+        <input id="zoom" type="range" min="1" max="4" step="0.01" value="1">
+      </label>
+
+      <button id="export" class="btn primary" type="button">Karte sichern / teilen</button>
+
+      <details>
+        <summary>Einstellungen</summary>
+        <label class="field">Mannschaft / Jahrgang
+          <input id="team" type="text" autocomplete="off">
+        </label>
+        <label class="field">Design
+          <select id="design"></select>
+        </label>
+        <div class="row">
+          <label class="field">Hauptfarbe <input type="color" id="c1"></label>
+          <label class="field">Akzentfarbe <input type="color" id="c2"></label>
+        </div>
+        <label class="btn file">
+          Wappen ersetzen (SVG/PNG)
+          <input type="file" id="crest" accept=".svg,image/svg+xml,image/png" hidden>
+        </label>
+        <button id="reset" class="btn" type="button">Einstellungen zurücksetzen</button>
+      </details>
+
+      <p class="privacy">Alle Fotos bleiben auf diesem Gerät. Es wird nichts hochgeladen.</p>
+    </section>
+  </main>
+
+  <dialog id="result">
+    <p><strong>Lange auf das Bild drücken</strong> und „Zu Fotos hinzufügen“ wählen. Danach in der Canon-App drucken.</p>
+    <img id="result-img" alt="Fertige Spielerkarte">
+    <div class="row">
+      <a id="result-dl" class="btn" href="#">Herunterladen</a>
+      <button id="result-close" class="btn primary" type="button">Fertig</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
